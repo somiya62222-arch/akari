@@ -1,4 +1,4 @@
-const V='akari-4',CORE=['./','index.html','config.js?v=4','icon/180.png','icon/192.png'];
+const V='akari-5',CORE=['./','index.html','config.js?v=4','icon/180.png','icon/192.png'];
 addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>skipWaiting()))});
 addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim()))});
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;

@@ -50,6 +50,8 @@ textarea,input{display:block;width:100%;font:inherit;color:inherit;background:va
 <div class="pg"><p id="status" class="sub" role="status">記録を読み込んでいます…</p>
 <div><p id="who"></p><p class="sub" id="src"></p></div><p id="say"></p><p id="ask" class="m"></p>
 <div class="row"><button id="quiet">3分、静まる</button><span id="clock" class="m" role="timer"></span></div>
+<div class="f"><label for="quest">聖句や言葉への質問</label><textarea id="quest" maxlength="3000" placeholder="この言葉はどういう意味か、なぜこう語られたのか、引っかかった所" style="min-height:96px" disabled></textarea>
+<div class="row"><a id="toai" class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Claudeに聞く</a></div><p class="sub" id="am" role="status">今日の聖句と言葉を添えて、Claudeの新しいチャットを開きます。</p></div>
 <div class="f"><label for="memo">黙想のメモ</label><textarea id="memo" maxlength="6000" placeholder="心に留まった言葉、祈り、浮かんだこと" disabled></textarea></div>
 <div class="f"><label for="grace">今日の恵み</label><textarea id="grace" maxlength="3000" placeholder="うれしかったこと、かけてもらった言葉、小さな感謝" style="min-height:96px" disabled></textarea><p class="sub">教会員の名前や相談の内容は書かず、「ある方が」のように残してください。</p></div>
 <button id="fin" class="main" disabled>今日の黙想を終える</button>
@@ -84,6 +86,7 @@ const ls={get(k,d){try{return JSON.parse(localStorage.getItem("akari."+k))??d}ca
 let docs=ls.get("docs",{}),day=now(),last=day,page='day',mon=day.slice(0,7),ready=false,kind='朝拝',si=0,busy=false,again=false,st=0,key=ls.get('key',''),rev=ls.get('rev',0);const pend=new Set(ls.get('pend',[])),tm={},T={};
 const cur=()=>docs[day]||{},sum=d=>R.every(r=>d[r[0]])?R.reduce((a,r)=>a+d[r[0]],0):0,wrote=d=>!!(d&&(d.memo||d.grace));
 const status=t=>$('status').textContent=t;
+const cut=v=>{const m=/^【質問】\n([\s\S]*?)\n\n【メモ】\n([\s\S]*)$/.exec(v||'');return m?{quest:m[1],memo:m[2]}:{quest:'',memo:v||''}},tie=(a,m)=>a.trim()?'【質問】\n'+a+'\n\n【メモ】\n'+m:m,F=["quest",'memo','grace'],val=(d,f)=>f==='grace'?d?.grace||'':cut(d?.memo)[f],saveAll=()=>F.forEach(save);
 const keepAll=()=>{const a=ls.set('docs',docs),b=ls.set('pend',[...pend]);if(!(a&&b))status('この端末に保存できませんでした。空き容量を確かめてください。')};
 function put(o,k=day){if(!ready)return;const n=Date.now(),d={...docs[k]},t={...d.t};for(const f in o){d[f]=o[f];t[f]=Math.max(n,(t[f]||0)+1)}d.t=t;docs[k]=d;pend.add(k);keepAll();status('この端末に保存しました');clearTimeout(st);st=setTimeout(sync,1200);draw()}
 const merge=(a={},b={})=>{const o={...a,t:{...a.t}};for(const f in b.t||{})if(b.t[f]>(o.t[f]||0)){o[f]=b[f];o.t[f]=b.t[f]}return o};
@@ -100,9 +103,9 @@ function draw(){if(!D)return;const d=cur(),t=now(),dt=at(day),e=med(day),c=P[dt.
  $('date').innerHTML=`${dt.getMonth()+1}月${dt.getDate()}日 ${W[dt.getDay()]}曜日<small>${day===t?'今日の黙想':dt.getFullYear()+'年'}</small>`;$('nxt').disabled=day>=t;
  const s0=add(day,-dt.getDay());$('week').innerHTML=[0,1,2,3,4,5,6].map(i=>{const s=add(s0,i);return`<button data-d="${s}" class="${docs[s]?.done?'d':''}" aria-current="${s===day}" ${s>t?'disabled':''} aria-label="${jp(s)}${docs[s]?.done?' 黙想済み':''}"><span>${W[i]}</span><b>${at(s).getDate()}</b></button>`}).join('');
  $('verse').textContent=e[2];$('rl').textContent=e[0]+'（新共同訳）';$('open').href='https://www.bible.com/ja/bible/1819/'+e[1];$('who').textContent=e[3];$('src').textContent=e[4];$('say').textContent=e[5];$('ask').textContent=e[6];
- for(const f of['memo','grace']){const x=$(f);x.disabled=!ready;if(document.activeElement!==x||x.dataset.day!==day)x.value=d[f]||'';x.dataset.day=day}
+ for(const f of F){const x=$(f);x.disabled=!ready;if(document.activeElement!==x||x.dataset.day!==day)x.value=val(d,f);x.dataset.day=day}
  $('fin').disabled=!ready;$('fin').textContent=d.done?'光が差しました（押すと戻します）':day===t?'今日の黙想を終える':'この日の黙想を終える';
- const pv=Object.keys(docs).filter(s=>s<day&&s.slice(8)===day.slice(8)&&wrote(docs[s])).sort().pop();$('past').hidden=!pv;if(pv)$('past').textContent=`前にこの箇所を黙想した日、${jp(pv)}：${docs[pv].memo||docs[pv].grace}`;
+ const pv=Object.keys(docs).filter(s=>s<day&&s.slice(8)===day.slice(8)&&wrote(docs[s])).sort().pop();$('past').hidden=!pv;if(pv)$('past').textContent=`前にこの箇所を黙想した日、${jp(pv)}：${cut(docs[pv].memo).memo||docs[pv].grace||cut(docs[pv].memo).quest}`;
  document.querySelectorAll('[data-r]').forEach(b=>{b.setAttribute('aria-pressed',d[b.dataset.r]===+b.dataset.n);b.disabled=!ready});
  const q=sum(d),l=!q?0:q<=6||d.body===1?1:q<=9?2:3,M=[['四つ選ぶと、今日の歩幅が出ます',day===t?'':jp(day)+'の記録です。'],['減らす日','黙想の一節を読めば十分です。締め切りが近ければ、準備は10分だけ。早く寝ることも務めのうちです。'],['軽く進む日','10分の一歩を一つ。そこで終えて構いません。'],['しっかり進める日','余力のある日です。まず自分のために読み、それから準備へ。']][l],su=l&&dt.getDay()===0;
  $('mt').textContent=su?'主の日。語り終えたら、休む':M[0];$('mw').textContent=su?'反省は明日以降に回し、今日は恵みだけを書き留めます。':M[1];
@@ -113,27 +116,30 @@ function draw(){if(!D)return;const d=cur(),t=now(),dt=at(day),e=med(day),c=P[dt.
  const k=ds.filter(s=>docs[s]?.done).length;$('cnt').textContent=k?`この月は、${k}回の黙想を終えました。`:'この月の最初の黙想は、これからです。';log();
  for(const i of['day','care','walk'])$(i).hidden=i!==page;document.querySelectorAll('nav button').forEach(b=>b.dataset.p===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 function log(){const w=$('find').value.trim(),L=Object.keys(docs).filter(s=>wrote(docs[s])&&(!w||[docs[s].memo,docs[s].grace,med(s)[0],med(s)[3]].join(' ').includes(w))).sort().reverse().slice(0,100);
- $('log').replaceChildren(...L.map(s=>{const li=document.createElement('li'),b=document.createElement('button');b.textContent=jp(s)+'　'+med(s)[0];b.dataset.d=s;li.append(b);for(const[n,f]of[['黙想のメモ','memo'],['恵み','grace']])if(docs[s][f]){const i=document.createElement('i'),p=document.createElement('div');i.textContent=n;p.textContent=docs[s][f];li.append(i,p)}return li}));
+ $('log').replaceChildren(...L.map(s=>{const li=document.createElement('li'),b=document.createElement('button');b.textContent=jp(s)+'　'+med(s)[0];b.dataset.d=s;li.append(b);for(const[n,f]of[['質問','quest'],['黙想のメモ','memo'],['恵み','grace']])if(val(docs[s],f)){const i=document.createElement('i'),p=document.createElement('div');i.textContent=n;p.textContent=val(docs[s],f);li.append(i,p)}return li}));
  if(!L.length){const li=document.createElement('li');li.textContent=w?'見つかりませんでした。':'書いたメモと恵みが、ここに並びます。';$('log').append(li)}}
-function save(f){clearTimeout(tm[f]);const x=$(f),k=x.dataset.day;if(k&&x.value!==(docs[k]?.[f]||''))put({[f]:x.value},k)}
-function go(s){if(s>now())return;save('memo');save('grace');document.activeElement?.blur?.();day=s;draw()}
-function tab(p){save('memo');save('grace');page=p;draw();scrollTo(0,0)}
+function save(f){clearTimeout(tm[f]);const x=$(f),k=x.dataset.day;if(!k||x.value===val(docs[k],f))return;if(f==='grace')put({grace:x.value},k);else{const c={...cut(docs[k]?.memo),[f]:x.value};put({memo:tie(c.quest,c.memo)},k)}}
+function go(s){if(s>now())return;$('am').textContent='その日の聖句と言葉を添えて、Claudeの新しいチャットを開きます。';saveAll();document.activeElement?.blur?.();day=s;draw()}
+function tab(p){saveAll();page=p;draw();scrollTo(0,0)}
 $('rate').innerHTML=R.map(r=>`<fieldset><legend>${r[1]}</legend><div class="row">${r[2].map((t,i)=>`<button data-r="${r[0]}" data-n="${i+1}">${t}</button>`).join('')}</div></fieldset>`).join('');
 $('rate').onclick=e=>{const b=e.target.closest('button');if(b)put({[b.dataset.r]:+b.dataset.n})};
-for(const f of['memo','grace']){$(f).oninput=()=>{clearTimeout(tm[f]);tm[f]=setTimeout(save,800,f)};$(f).onblur=()=>save(f)}
+for(const f of F){$(f).oninput=()=>{clearTimeout(tm[f]);tm[f]=setTimeout(save,800,f)};$(f).onblur=()=>save(f)}
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.p)};
 $('prev').onclick=()=>go(add(day,-1));$('nxt').onclick=()=>go(add(day,1));
 $('week').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.d)};
 for(const i of['cal','log'])$(i).onclick=e=>{const b=e.target.closest('button');if(b){go(b.dataset.d);tab('day')}};
 const mv=n=>{const[y,m]=mon.split('-').map(Number);mon=iso(new Date(y,m-1+n,1)).slice(0,7);draw()};$('pm').onclick=()=>mv(-1);$('nm').onclick=()=>mv(1);$('find').oninput=log;
 let sx=0,sy=0;$('sky').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});$('sky').addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>60&&Math.abs(x)>2*Math.abs(y))go(add(day,x>0?-1:1))},{passive:true});
-$('fin').onclick=()=>{save('memo');save('grace');const n=!cur().done;put({done:n});if(n)scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('toai').onclick=e=>{save("quest");const q=$("quest").value.trim(),m=med(day);if(!q){e.preventDefault();$('am').textContent='先に、質問を書いてください。';$("quest").focus();return}
+ const t=`聖書の黙想をしています。次の箇所と言葉について、私の質問に答えてください。\n\n聖書箇所：${m[0]}（新共同訳の抜粋）\n${m[2]}\n\n${m[3]}（${m[4]}）の考えの要旨。直接の引用ではありません：\n${m[5]}\n\n私の質問：\n${q}\n\n改革派神学の視点も踏まえ、確かなことと推測を分けて、わかりやすく教えてください。`,u=encodeURIComponent(t);
+ navigator.clipboard?.writeText(t).catch(()=>{});$('toai').href='https://claude.ai/new'+(u.length<14000?'?q='+u:'');$('am').textContent='質問の文をコピーしました。Claudeの入力欄が空の時は、そこに貼り付けてください。'};
+$('fin').onclick=()=>{saveAll();const n=!cur().done;put({done:n});if(n)scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 function timer(id,out,btn,sec,a,b,z){const stop=()=>{clearInterval(T[id]?.i);delete T[id];$(btn).textContent=a},run=end=>{T[id]={end,i:setInterval(tick,500)};$(btn).textContent=b;tick()},tick=()=>{const s=Math.max(0,Math.ceil((T[id].end-Date.now())/1e3));$(out).textContent=mm(s);if(!s){stop();$(out).textContent=z}};$(btn).onclick=()=>{if(T[id]){stop();$(out).textContent=id==='q'?'':mm(sec)}else run(Date.now()+sec*1e3)};return{run,stop}}
 const tq=timer('q','clock','quiet',180,'3分、静まる','やめる','静まりました'),tp=timer('p','c2','go',600,'始める','やめる','10分たちました');
 document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{kind=b.dataset.k;si=0;draw()});$('other').onclick=()=>{si++;draw()};
 $('did').onclick=()=>{tp.stop();$('c2').textContent='10:00';const s=kind+'「'+S[kind][si%6]+'」';si++;put({steps:[...(cur().steps||[]).filter(x=>x!==s),s]})};
-setInterval(()=>{const n=now();if(n!==last){const w=last;last=n;if(day===w&&!['memo','grace'].includes(document.activeElement?.id))go(n);else draw()}},3e4);
-addEventListener('visibilitychange',()=>{if(document.hidden){save('memo');save('grace')}});
+setInterval(()=>{const n=now();if(n!==last){const w=last;last=n;if(day===w&&!F.includes(document.activeElement?.id))go(n);else draw()}},3e4);
+addEventListener('visibilitychange',()=>{if(document.hidden)saveAll()});
 function lock(t=''){ready=false;$('lock').hidden=false;$('le').textContent=t}
 const pick=t=>(t.match(/[#&]k=([\w-]{30,})/)||[])[1]||'';
 async function enter(k){lock('つないでいます…');$('lb').disabled=true;
@@ -141,7 +147,7 @@ async function enter(k){lock('つないでいます…');$('lb').disabled=true;
   else{key=k;D=r.days;for(const d in r.docs)docs[d]=merge(docs[d],r.docs[d]);rev=r.rev;ls.set('key',key);ls.set('days',D);ls.set('rev',rev);keepAll();if(pick(location.hash)!==k)history.replaceState(null,'','#k='+k);$('lk').value='';$('lock').hidden=true;ready=true;status('書いたものは自動で保存されます。');draw();sync()}
  }catch{lock('つながりませんでした。通信を確かめて、もう一度押してください。');if(!$('lk').value)$('lk').value=location.origin+location.pathname+'#k='+k}$('lb').disabled=false}
 $('lf').onsubmit=e=>{e.preventDefault();const k=pick($('lk').value);k?enter(k):$('le').textContent='専用のリンクではないようです。#k= で始まる部分まで、全部貼り付けてください。'};
-$('exp').onclick=async()=>{save('memo');save('grace');const t='説教者の灯 控え（'+jp(now())+'）\n\n'+Object.keys(docs).filter(s=>wrote(docs[s])).sort().map(s=>s+'　'+med(s)[0]+(docs[s].memo?'\n【黙想のメモ】\n'+docs[s].memo:'')+(docs[s].grace?'\n【恵み】\n'+docs[s].grace:'')).join('\n\n'),f=new File([t],'説教者の灯 控え '+now()+'.txt',{type:'text/plain'});
+$('exp').onclick=async()=>{saveAll();const t='説教者の灯 控え（'+jp(now())+'）\n\n'+Object.keys(docs).filter(s=>wrote(docs[s])).sort().map(s=>s+'　'+med(s)[0]+[['質問','quest'],['黙想のメモ','memo'],['恵み','grace']].map(([n,f])=>val(docs[s],f)?'\n【'+n+'】\n'+val(docs[s],f):'').join('')).join('\n\n'),f=new File([t],'説教者の灯 控え '+now()+'.txt',{type:'text/plain'});
  try{if(navigator.canShare?.({files:[f]})&&matchMedia('(pointer:coarse)').matches)await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}$('ex').textContent=''}catch(e){if(e.name!=='AbortError')$('ex').textContent='書き出せませんでした。もう一度押してください。'}};
 let oa=0;$('out').onclick=()=>{if(pend.size){$('ex').textContent='まだ同期していない記録があります。つながってから、もう一度押してください。';sync();return}if(!oa){oa=1;$('out').textContent='本当にログアウトする';$('ex').textContent='この端末の記録だけを消します。Googleドライブの記録は残ります。';return}for(const k of['docs','pend','rev','key','days'])localStorage.removeItem('akari.'+k);history.replaceState(null,'',location.pathname);location.reload()};
 addEventListener('online',sync);addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden)sync()},6e4);
