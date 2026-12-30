@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>説教者の灯</title>
+<meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="説教者の灯"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#20161f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon/180.png"><link rel="icon" href="icon/192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--a:#1f7a86;--h:#ffc46b;--bg:light-dark(#fff,#14121a);--ink:light-dark(#1d1a22,#f4eff2);--sub:light-dark(#645d69,#b3aab6);--line:light-dark(#dcd6dd,#3b3642);--field:light-dark(#f6f3f6,#201d28);--acc:light-dark(var(--a),var(--h))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}h2,h3,.m{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-weight:700;line-height:1.45}h2{font-size:26px}h3{font-size:21px}
+button,.btn{font:inherit;font-weight:500;color:inherit;background:none;border:1px solid var(--line);border-radius:10px;min-height:48px;padding:8px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+button:disabled,textarea:disabled{opacity:.45;cursor:default}.main{background:var(--a);border-color:var(--a);color:#fff;font-weight:700}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+textarea,input{display:block;width:100%;font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px 14px}textarea{min-height:132px;field-sizing:content;resize:vertical}
+.sub{color:var(--sub);font-size:14px;line-height:1.7}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}[hidden]{display:none!important}
+.pg{max-width:760px;margin:auto;padding:calc(28px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 32px max(20px,env(safe-area-inset-left,0px));display:grid;gap:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#sky{position:relative;height:min(82svh,680px);min-height:540px;color:#fff;overflow:hidden;background:var(--t);touch-action:pan-y}
+#ph,#dim,#sky::after{position:absolute;inset:0;width:100%;height:100%}#ph{object-fit:cover;transform:scale(1.05);transition:transform 2.4s cubic-bezier(.2,.8,.2,1)}.done #ph{transform:none}
+#dim{background:var(--t);opacity:.2;transition:opacity 2.2s}.done #dim{opacity:0}
+#sky::after{content:"";background:linear-gradient(#0000008c,#00000059 45%,#0000 68%,#0000008c)}#on{z-index:1}
+#on{position:absolute;inset:0;padding:calc(14px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));display:flex;flex-direction:column}
+#bar{display:flex;align-items:center;gap:10px}#bar button{border-color:#ffffff70;width:48px;padding:0;font-size:22px}
+#date{flex:1;text-align:center;font-size:19px;line-height:1.3;margin:0}#date small{display:block;font:500 13px/1.4 "Zen Kaku Gothic New",sans-serif}
+#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px auto 0;width:100%;max-width:420px}
+#week button{display:grid;border:0;padding:2px 0;min-height:52px;font-size:13px;line-height:1.3;justify-items:center;align-content:center;border-radius:10px}#week b{font-size:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+#week .d b{background:var(--h);color:#241420}#week [aria-current=true]{background:#ffffff30}
+#verse{margin:clamp(24px,6svh,64px) auto 0;width:100%;max-width:520px;font-size:clamp(22px,3.1svh,30px);line-height:1.7;letter-spacing:.02em;white-space:pre-line;word-break:auto-phrase;text-shadow:0 1px 3px #0008,0 2px 22px #000a}
+#ref{position:absolute;bottom:20px;left:0;right:0;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;align-items:center;font-weight:700}#ref a{color:#fff;border-color:#ffffff90;min-height:44px;padding:6px 14px;font-size:15px}
+#sky :focus-visible{outline-color:#fff}
+#who{color:var(--acc);font-weight:700}#say{font-size:20px;line-height:1.95}#ask{font-size:23px;padding:20px 0;border-block:1px solid var(--line)}
+#clock{font-size:27px;font-variant-numeric:tabular-nums}.f{display:grid;gap:8px}.f label{font:700 21px/1.4 "Shippori Mincho B1","Hiragino Mincho ProN",serif}
+#fin{min-height:60px;font-size:19px;width:100%}#past{padding:14px 16px;background:var(--field);border-radius:10px;overflow-wrap:anywhere}
+@media(max-height:700px){#verse{margin-top:14px}}@media(min-width:600px) and (max-width:899px){#sky{height:min(72svh,820px)}#verse{max-width:600px;margin-top:40px}}@media(min-width:900px){#day{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}#sky{position:sticky;top:0;height:calc(100svh - 65px - env(safe-area-inset-bottom,0px))}#verse{padding-inline:12px;margin-top:9svh}#day .pg{padding-inline:44px;margin:0}}
+</style>
+<style>#lock{position:fixed;inset:0;z-index:20;color:#fff;background:#20161f url(img/30.webp) center/cover;display:grid;align-items:center;padding:24px;overflow:auto}#lock::before{content:"";position:fixed;inset:0;background:#0b0712a6}#lock form{position:relative;width:100%;max-width:400px;margin:auto;display:grid;gap:14px}#lock h1{font-size:36px}#lock input{background:#fff;color:#1d1a22;border-color:#fff}#lock label{font:700 17px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}#le{min-height:1.8em;color:#ffd9b8}#lock .main{background:#ffc98a;border-color:#ffc98a;color:#2b1524}#lock :focus-visible{outline-color:#fff}</style>
+<section id="lock" hidden><form id="lf"><h1 class="m">説教者の灯</h1><p id="lt">合言葉を入れてください。この端末では、次から要りません。</p>
+<input type="text" name="username" value="説教者の灯" autocomplete="username" hidden><label for="lk">合言葉</label><input id="lk" type="password" autocomplete="current-password" required>
+<div id="l2" class="f" hidden><label for="lk2">もう一度</label><input id="lk2" type="password" autocomplete="new-password"></div>
+<button class="main" id="lb">開く</button><p id="le" role="alert"></p></form></section>
+<main id="day">
+<section id="sky"><img id="ph" alt=""><i id="dim"></i>
+<div id="on"><div id="bar"><button id="prev" aria-label="前の日">‹</button><h1 id="date" class="m"></h1><button id="nxt" aria-label="次の日">›</button></div>
+<div id="week"></div><p id="verse" class="m"></p>
+<div id="ref"><span id="rl"></span><a id="open" class="btn" target="_blank" rel="noopener">bible.comで開く</a></div></div></section>
+<div class="pg"><p id="status" class="sub" role="status">記録を読み込んでいます…</p>
+<div><p id="who"></p><p class="sub" id="src"></p></div><p id="say"></p><p id="ask" class="m"></p>
+<div class="row"><button id="quiet">3分、静まる</button><span id="clock" class="m" role="timer"></span></div>
+<div class="f"><label for="memo">黙想のメモ</label><textarea id="memo" maxlength="6000" placeholder="心に留まった言葉、祈り、浮かんだこと" disabled></textarea></div>
+<div class="f"><label for="grace">今日の恵み</label><textarea id="grace" maxlength="3000" placeholder="うれしかったこと、かけてもらった言葉、小さな感謝" style="min-height:96px" disabled></textarea><p class="sub">教会員の名前や相談の内容は書かず、「ある方が」のように残してください。</p></div>
+<button id="fin" class="main" disabled>今日の黙想を終える</button>
+<div id="past" hidden></div>
+<p class="sub">人物の言葉は、著作の考えを短くまとめた要旨で、直接の引用ではありません。説教などで引用する時は原著で確かめてください。聖句は『聖書 新共同訳』からの抜粋です。前後は「bible.comで開く」から読めます。</p><p class="sub"><span id="pc"></span><a id="pl" target="_blank" rel="noopener" style="color:inherit"></a></p></div></main>
+
+<style>#rate{display:grid;gap:14px}#rate fieldset{border:0;margin:0;padding:0}#rate legend{font-weight:700;padding:0 0 4px}#rate .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#rate button{padding:6px 4px;font-size:15px}
+[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#fff;font-weight:700}#mode{padding:18px 20px;border-radius:10px;background:var(--a);color:#fff}#stepbox{font-size:20px;font-weight:500;min-height:3.6em}#c2{font-size:44px;line-height:1.2;font-variant-numeric:tabular-nums}#msg{padding:14px 16px;border:2px solid var(--acc);border-radius:10px}</style>
+<main id="care" class="pg" hidden><h2>歩幅を決める</h2><p class="sub">採点ではありません。今の自分に近いものを選んでください。</p><div id="rate"></div>
+<div id="mode"><h3 id="mt"></h3><p id="mw"></p></div><p id="msg" hidden></p>
+<h2 style="margin-top:20px">10分だけ取りかかる</h2><div class="row"><button class="pick" data-k="朝拝">朝拝の説教</button><button class="pick" data-k="CS">CSのお話</button></div>
+<p id="stepbox"></p><p id="c2" class="m" role="timer">10:00</p><div class="row"><button class="main" id="go">始める</button><button id="other">別の一歩</button><button id="did" disabled>できた</button></div><p class="sub" id="dl"></p></main>
+
+<style>#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}#cal span{text-align:center;font-size:13px;color:var(--sub)}#cal button{border:0;padding:0;min-height:50px;font-size:17px}#cal b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:500}#cal .d b{background:var(--h);color:#241420;font-weight:700}#cal .w b{border:2px solid var(--acc)}#cal .n b{outline:2px solid var(--ink);outline-offset:2px}
+#mh{display:flex;align-items:center;justify-content:space-between}#mh button{width:48px;padding:0;font-size:22px}#log{list-style:none;margin:0;padding:0}#log li{border-top:1px solid var(--line);padding:16px 0;overflow-wrap:anywhere;white-space:pre-wrap}#log button{border:0;padding:0;min-height:44px;font-weight:700;color:var(--acc);text-align:left}#log i{font-style:normal;color:var(--sub);font-size:14px;display:block}</style>
+<main id="walk" class="pg" hidden><div id="mh"><button id="pm" aria-label="前の月">‹</button><h2 id="ml"></h2><button id="nm" aria-label="次の月">›</button></div>
+<div id="cal"></div><p id="cnt"></p><p class="sub">塗った丸は黙想を終えた日、線の丸は書きかけの日です。空いた日はそのままで構いません。日付を押すと、その日のページが開きます。</p>
+<h2 style="margin-top:14px">残した言葉</h2><input id="find" type="search" placeholder="言葉で探す" aria-label="残した言葉を探す"><ul id="log"></ul><div class="row"><button id="exp">控えを書き出す</button><button id="out">この端末からログアウト</button></div><p class="sub" id="ex"></p></main>
+
+<style>nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:6px max(12px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));display:flex;justify-content:center;gap:8px;z-index:5}nav button{flex:1;max-width:220px;border:0;min-height:52px}nav [aria-current=page]{background:var(--field);color:var(--acc);font-weight:700}</style>
+<nav><button data-p="day">黙想</button><button data-p="care">整える</button><button data-p="walk">歩み</button></nav>
+
+<script src="config.js"></script>
+<script>{
+let D=null;
+// 1日から31日の写真：[濃い色, 主な色, 明るい色, 撮影者, 利用条件]
+const P=[["#201d13", "#706643", "#d5cfb9", "marxpresso", "CC BY-SA 4.0"], ["#101923", "#466a95", "#b3c5db", "Luca Bravo", "Unsplash License"], ["#24120f", "#a44f41", "#dfb5af", "Leigh Kendell", "CC0"], ["#201713", "#866050", "#d5c1b9", "Annie Spratt", "CC0"], ["#201813", "#7f624c", "#d5c5b9", "Quino Al", "CC0"], ["#20240f", "#606e1c", "#dde9a5", "Tea Gardens / Budgie Backgrounds", "CC0"], ["#13201b", "#437060", "#b9d5cb", "sigisagi", "CC BY-SA 4.0"], ["#201a13", "#7c634b", "#d5c7b9", "David Emrich", "Unsplash License"], ["#241d0f", "#796434", "#ddcfb1", "Matt Hoffman", "CC0"], ["#0f1d24", "#246e8f", "#a5d4e9", "Peter Thomas", "Unsplash License"], ["#1c2013", "#5f6c41", "#ccd5b9", "Pablo Garcia Saldaña", "CC0"], ["#201f13", "#6c6841", "#d5d2b9", "Monika Murren", "CC0"], ["#201613", "#895e52", "#d5bfb9", "gregor", "CC BY-SA 4.0"], ["#24160f", "#995733", "#e3bfab", "Aabhas Lall", "CC BY-SA 4.0"], ["#0f1924", "#3a6a9c", "#adc6e1", "the5heepdev", "CC BY-SA 4.0"], ["#24150f", "#a2512f", "#e6baa8", "Ashim D’Silva", "CC0"], ["#0f1a24", "#3b6d96", "#aec9df", "William Beckwith", "CC BY-SA 4.0"], ["#201713", "#83604e", "#d5c2b9", "Jared Erondu", "CC0"], ["#101c23", "#3f6c87", "#b3ccdb", "Pexels 2440024", "Pexels License"], ["#111c22", "#426c85", "#b4ccda", "Aniket Deole", "Unsplash License"], ["#112214", "#3b7244", "#b5d9bb", "Morskie Oko / Unsplash", "Unsplash License"], ["#201613", "#895d52", "#d5beb9", "Bryant Stiven Salazar Aguirre", "CC0"], ["#1c2013", "#616c41", "#cdd5b9", "Brodie Vissers", "CC0"], ["#0f1924", "#2c6aaf", "#a5c5e9", "ezspain", "CC BY-SA 4.0"], ["#201d13", "#706743", "#d5cfb9", "Monika Murren", "CC0"], ["#1d240f", "#56711e", "#d2e8a6", "sl1056", "CC BY-SA 4.0"], ["#0f1824", "#3167af", "#a7c2e6", "Lake Sherburne / Budgie Backgrounds", "CC0"], ["#240f19", "#b33870", "#e4a9c5", "TJ Holowaychuk", "Unsplash License"], ["#24170f", "#9f5228", "#e9bda5", "Extreme Desert Hike / Budgie Backgrounds", "CC0"], ["#24150f", "#a54f2c", "#e7b9a6", "Sunset by the Pier / Unsplash", "CC0"], ["#201c13", "#766747", "#d5ccb9", "Eric Li", "CC0"]];
+const R=[['body','体',['重い','ふつう','軽い']],['heart','心',['沈んでいる','ふつう','晴れている']],['pray','祈り',['祈れていない','少し','祈れている']],['word','御言葉への渇き',['感じない','少し','渇いている']]];
+const S={'朝拝':['次の箇所を、声に出して二度読む','この箇所で神がなさっていることを、一文で書く','引っかかる言葉に三つ印を付ける','聞く人を一人思い浮かべて、その人のために祈る','序の最初の三行だけ書く','結びの宣言の一文だけ書く'],'CS':['箇所を、子どもに語るつもりで声に出して読む','いちばん伝えたいことを、15字くらいで書く','子どもを一人思い浮かべて、その子のために祈る','最初に投げかける問いを一つ考える','一枚目のスライドに何を描くかだけ決める','むずかしい言葉を一つ、やさしく言い換える']};
+const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),at=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},now=()=>iso(new Date()),add=(s,n)=>{const d=at(s);d.setDate(d.getDate()+n);return iso(d)},W='日月火水木金土',jp=s=>{const d=at(s);return`${d.getMonth()+1}月${d.getDate()}日（${W[d.getDay()]}）`},mm=s=>p2(Math.floor(s/60))+':'+p2(s%60),med=s=>D[at(s).getDate()-1];
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem("akari."+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("akari."+k,JSON.stringify(v));return true}catch{return false}}};
+let docs=ls.get("docs",{}),day=now(),last=day,page='day',mon=day.slice(0,7),ready=false,kind='朝拝',si=0,busy=false,again=false,st=0,key=ls.get('key',''),rev=ls.get('rev',0);const pend=new Set(ls.get('pend',[])),tm={},T={};
+const cur=()=>docs[day]||{},sum=d=>R.every(r=>d[r[0]])?R.reduce((a,r)=>a+d[r[0]],0):0,wrote=d=>!!(d&&(d.memo||d.grace));
+const status=t=>$('status').textContent=t;
+const keepAll=()=>{const a=ls.set('docs',docs),b=ls.set('pend',[...pend]);if(!(a&&b))status('この端末に保存できませんでした。空き容量を確かめてください。')};
+function put(o,k=day){if(!ready)return;const n=Date.now(),d={...docs[k]},t={...d.t};for(const f in o){d[f]=o[f];t[f]=Math.max(n,(t[f]||0)+1)}d.t=t;docs[k]=d;pend.add(k);keepAll();status('この端末に保存しました');clearTimeout(st);st=setTimeout(sync,1200);draw()}
+const merge=(a={},b={})=>{const o={...a,t:{...a.t}};for(const f in b.t||{})if(b.t[f]>(o.t[f]||0)){o[f]=b[f];o.t[f]=b.t[f]}return o};
+async function call(q){const c=new AbortController,x=setTimeout(()=>c.abort(),40000);try{const r=await fetch(window.AKARI_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(q),signal:c.signal});return await r.json()}finally{clearTimeout(x)}}
+async function sync(){if(!key||!ready)return;if(busy){again=true;return}busy=true;const sent={};for(const k of pend)sent[k]=docs[k];if(pend.size)status('同期しています…');
+ try{const r=await call({k:key,since:rev,docs:sent});if(!r.ok){if(r.err==='key'){lock(false);$('le').textContent='合言葉が違うようです。もう一度入れてください。'}throw 0}
+  for(const k in sent)if(docs[k]===sent[k])pend.delete(k);let ch=false;for(const k in r.docs){const m=merge(docs[k],r.docs[k]);if(JSON.stringify(m)!==JSON.stringify(docs[k])){docs[k]=m;ch=true}}
+  rev=r.rev;keepAll();ls.set('rev',rev);status(pend.size?'この端末に保存しました':'保存しました（同期済み）');if(ch)draw()
+ }catch{status(pend.size?'この端末に保存しました。つながったら同期します。':'今はつながっていません。書いたものはこの端末に残ります。')}
+ busy=false;if(again){again=false;sync()}}
+function draw(){if(!D)return;const d=cur(),t=now(),dt=at(day),e=med(day),c=P[dt.getDate()-1],im="img/"+p2(dt.getDate())+".webp",rs=document.documentElement.style;
+ rs.setProperty('--t',c[0]);rs.setProperty('--a',c[1]);rs.setProperty('--h',c[2]);$('sky').classList.toggle('done',!!d.done);if($('ph').getAttribute('src')!==im){$('ph').src=im;for(const n of[-1,1])if(add(day,n)<=now())new Image().src='img/'+add(day,n).slice(8)+'.webp'}
+ const cl={'CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/','CC0':'https://creativecommons.org/publicdomain/zero/1.0/','Unsplash License':'https://unsplash.com/license','Pexels License':'https://www.pexels.com/license/'};$('pc').textContent='写真：'+c[3]+'（切り抜いて使用）　';$('pl').textContent=c[4];$('pl').href=cl[c[4]];
+ $('date').innerHTML=`${dt.getMonth()+1}月${dt.getDate()}日 ${W[dt.getDay()]}曜日<small>${day===t?'今日の黙想':dt.getFullYear()+'年'}</small>`;$('nxt').disabled=day>=t;
+ const s0=add(day,-dt.getDay());$('week').innerHTML=[0,1,2,3,4,5,6].map(i=>{const s=add(s0,i);return`<button data-d="${s}" class="${docs[s]?.done?'d':''}" aria-current="${s===day}" ${s>t?'disabled':''} aria-label="${jp(s)}${docs[s]?.done?' 黙想済み':''}"><span>${W[i]}</span><b>${at(s).getDate()}</b></button>`}).join('');
+ $('verse').textContent=e[2];$('rl').textContent=e[0]+'（新共同訳）';$('open').href='https://www.bible.com/ja/bible/1819/'+e[1];$('who').textContent=e[3];$('src').textContent=e[4];$('say').textContent=e[5];$('ask').textContent=e[6];
+ for(const f of['memo','grace']){const x=$(f);x.disabled=!ready;if(document.activeElement!==x||x.dataset.day!==day)x.value=d[f]||'';x.dataset.day=day}
+ $('fin').disabled=!ready;$('fin').textContent=d.done?'光が差しました（押すと戻します）':day===t?'今日の黙想を終える':'この日の黙想を終える';
+ const pv=Object.keys(docs).filter(s=>s<day&&s.slice(8)===day.slice(8)&&wrote(docs[s])).sort().pop();$('past').hidden=!pv;if(pv)$('past').textContent=`前にこの箇所を黙想した日、${jp(pv)}：${docs[pv].memo||docs[pv].grace}`;
+ document.querySelectorAll('[data-r]').forEach(b=>{b.setAttribute('aria-pressed',d[b.dataset.r]===+b.dataset.n);b.disabled=!ready});
+ const q=sum(d),l=!q?0:q<=6||d.body===1?1:q<=9?2:3,M=[['四つ選ぶと、今日の歩幅が出ます',day===t?'':jp(day)+'の記録です。'],['減らす日','黙想の一節を読めば十分です。締め切りが近ければ、準備は10分だけ。早く寝ることも務めのうちです。'],['軽く進む日','10分の一歩を一つ。そこで終えて構いません。'],['しっかり進める日','余力のある日です。まず自分のために読み、それから準備へ。']][l],su=l&&dt.getDay()===0;
+ $('mt').textContent=su?'主の日。語り終えたら、休む':M[0];$('mw').textContent=su?'反省は明日以降に回し、今日は恵みだけを書き留めます。':M[1];
+ const lo=[...Array(14)].filter((_,i)=>docs[add(t,-i)]?.heart===1).length;$('msg').hidden=lo<7;$('msg').textContent=`この2週間で、心が沈んでいる日が${lo}日ありました。一人で抱えず、信頼できる牧師仲間や医師に話してみてください。`;
+ document.querySelectorAll('.pick').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));$('stepbox').textContent=S[kind][si%6];$('did').disabled=!ready;$('dl').textContent=d.steps?.length?'この日にできたこと：'+d.steps.join('、'):'10分たったら、途中でもやめて構いません。';
+ const[y,m]=mon.split('-').map(Number),f=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate(),ds=[...Array(n)].map((_,i)=>mon+'-'+p2(i+1));
+ $('ml').textContent=`${y}年${m}月`;$('nm').disabled=mon>=t.slice(0,7);$('cal').innerHTML=[...W].map(w=>`<span>${w}</span>`).join('')+'<i></i>'.repeat(f)+ds.map((s,i)=>`<button data-d="${s}" class="${docs[s]?.done?'d':wrote(docs[s])?'w':''} ${s===t?'n':''}" ${s>t?'disabled':''} aria-label="${jp(s)}${docs[s]?.done?' 黙想済み':''}"><b>${i+1}</b></button>`).join('');
+ const k=ds.filter(s=>docs[s]?.done).length;$('cnt').textContent=k?`この月は、${k}回の黙想を終えました。`:'この月の最初の黙想は、これからです。';log();
+ for(const i of['day','care','walk'])$(i).hidden=i!==page;document.querySelectorAll('nav button').forEach(b=>b.dataset.p===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+function log(){const w=$('find').value.trim(),L=Object.keys(docs).filter(s=>wrote(docs[s])&&(!w||[docs[s].memo,docs[s].grace,med(s)[0],med(s)[3]].join(' ').includes(w))).sort().reverse().slice(0,100);
+ $('log').replaceChildren(...L.map(s=>{const li=document.createElement('li'),b=document.createElement('button');b.textContent=jp(s)+'　'+med(s)[0];b.dataset.d=s;li.append(b);for(const[n,f]of[['黙想のメモ','memo'],['恵み','grace']])if(docs[s][f]){const i=document.createElement('i'),p=document.createElement('div');i.textContent=n;p.textContent=docs[s][f];li.append(i,p)}return li}));
+ if(!L.length){const li=document.createElement('li');li.textContent=w?'見つかりませんでした。':'書いたメモと恵みが、ここに並びます。';$('log').append(li)}}
+function save(f){clearTimeout(tm[f]);const x=$(f),k=x.dataset.day;if(k&&x.value!==(docs[k]?.[f]||''))put({[f]:x.value},k)}
+function go(s){if(s>now())return;save('memo');save('grace');document.activeElement?.blur?.();day=s;draw()}
+function tab(p){save('memo');save('grace');page=p;draw();scrollTo(0,0)}
+$('rate').innerHTML=R.map(r=>`<fieldset><legend>${r[1]}</legend><div class="row">${r[2].map((t,i)=>`<button data-r="${r[0]}" data-n="${i+1}">${t}</button>`).join('')}</div></fieldset>`).join('');
+$('rate').onclick=e=>{const b=e.target.closest('button');if(b)put({[b.dataset.r]:+b.dataset.n})};
+for(const f of['memo','grace']){$(f).oninput=()=>{clearTimeout(tm[f]);tm[f]=setTimeout(save,800,f)};$(f).onblur=()=>save(f)}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.p)};
+$('prev').onclick=()=>go(add(day,-1));$('nxt').onclick=()=>go(add(day,1));
+$('week').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.d)};
+for(const i of['cal','log'])$(i).onclick=e=>{const b=e.target.closest('button');if(b){go(b.dataset.d);tab('day')}};
+const mv=n=>{const[y,m]=mon.split('-').map(Number);mon=iso(new Date(y,m-1+n,1)).slice(0,7);draw()};$('pm').onclick=()=>mv(-1);$('nm').onclick=()=>mv(1);$('find').oninput=log;
+let sx=0,sy=0;$('sky').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});$('sky').addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>60&&Math.abs(x)>2*Math.abs(y))go(add(day,x>0?-1:1))},{passive:true});
+$('fin').onclick=()=>{save('memo');save('grace');const n=!cur().done;put({done:n});if(n)scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+function timer(id,out,btn,sec,a,b,z){const stop=()=>{clearInterval(T[id]?.i);delete T[id];$(btn).textContent=a},run=end=>{T[id]={end,i:setInterval(tick,500)};$(btn).textContent=b;tick()},tick=()=>{const s=Math.max(0,Math.ceil((T[id].end-Date.now())/1e3));$(out).textContent=mm(s);if(!s){stop();$(out).textContent=z}};$(btn).onclick=()=>{if(T[id]){stop();$(out).textContent=id==='q'?'':mm(sec)}else run(Date.now()+sec*1e3)};return{run,stop}}
+const tq=timer('q','clock','quiet',180,'3分、静まる','やめる','静まりました'),tp=timer('p','c2','go',600,'始める','やめる','10分たちました');
+document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{kind=b.dataset.k;si=0;draw()});$('other').onclick=()=>{si++;draw()};
+$('did').onclick=()=>{tp.stop();$('c2').textContent='10:00';const s=kind+'「'+S[kind][si%6]+'」';si++;put({steps:[...(cur().steps||[]).filter(x=>x!==s),s]})};
+setInterval(()=>{const n=now();if(n!==last){const w=last;last=n;if(day===w&&!['memo','grace'].includes(document.activeElement?.id))go(n);else draw()}},3e4);
+addEventListener('visibilitychange',()=>{if(document.hidden){save('memo');save('grace')}});
+let first=false;
+function lock(setup){first=setup;ready=false;$('lock').hidden=false;$('l2').hidden=!setup;$('lk2').required=setup;$('lk').autocomplete=setup?'new-password':'current-password';$('lt').textContent=setup?'はじめに、合言葉を決めてください。10文字以上で、ほかで使っていないものにします。iPhoneでもiPadでもMacでも、同じ合言葉で開きます。':'合言葉を入れてください。この端末では、次から要りません。';$('lb').textContent=setup?'この合言葉に決める':'開く'}
+$('lf').onsubmit=async e=>{e.preventDefault();const k=$('lk').value,E=t=>$('le').textContent=t;if(first&&k.length<10)return E('10文字以上にしてください。');if(first&&k!==$('lk2').value)return E('二つの合言葉が違っています。');$('lb').disabled=true;E('つないでいます…');
+ try{const r=await call({op:first?'setup':'open',k,since:0,want:1});if(!r.ok){if(r.err==='setup')lock(true);E({key:'合言葉が違います。',wait:'間違いが続いたので止めています。15分ほど待ってください。',setup:''}[r.err]??'開けませんでした。少し待って、もう一度押してください。')}
+  else{key=k;D=r.days;for(const d in r.docs)docs[d]=merge(docs[d],r.docs[d]);rev=r.rev;ls.set('key',key);ls.set('days',D);ls.set('rev',rev);keepAll();$('lk').value=$('lk2').value='';E('');$('lock').hidden=true;ready=true;status('書いたものは自動で保存されます。');draw();sync()}
+ }catch{E('つながりませんでした。通信を確かめて、もう一度押してください。')}$('lb').disabled=false};
+$('exp').onclick=async()=>{save('memo');save('grace');const t='説教者の灯 控え（'+jp(now())+'）\n\n'+Object.keys(docs).filter(s=>wrote(docs[s])).sort().map(s=>s+'　'+med(s)[0]+(docs[s].memo?'\n【黙想のメモ】\n'+docs[s].memo:'')+(docs[s].grace?'\n【恵み】\n'+docs[s].grace:'')).join('\n\n'),f=new File([t],'説教者の灯 控え '+now()+'.txt',{type:'text/plain'});
+ try{if(navigator.canShare?.({files:[f]})&&matchMedia('(pointer:coarse)').matches)await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}$('ex').textContent=''}catch(e){if(e.name!=='AbortError')$('ex').textContent='書き出せませんでした。もう一度押してください。'}};
+let oa=0;$('out').onclick=()=>{if(pend.size){$('ex').textContent='まだ同期していない記録があります。つながってから、もう一度押してください。';sync();return}if(!oa){oa=1;$('out').textContent='本当にログアウトする';$('ex').textContent='この端末の記録だけを消します。Googleドライブの記録は残ります。';return}for(const k of['docs','pend','rev','key','days'])localStorage.removeItem('akari.'+k);location.reload()};
+addEventListener('online',sync);addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden)sync()},6e4);
+D=ls.get('days',null);
+if(key&&D){ready=true;status('書いたものは自動で保存されます。');draw();sync()}
+else{lock(false);call({op:'hello'}).then(r=>{if(r.setup)lock(true)}).catch(()=>{})}
+navigator.storage?.persist?.();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+}</script></body></html>
