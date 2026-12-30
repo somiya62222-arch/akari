@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>説教者の灯</title>
-<meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="説教者の灯"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#20161f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon/180.png"><link rel="icon" href="icon/192.png">
+<meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="説教者の灯"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#20161f"><link rel="apple-touch-icon" href="icon/180.png"><link rel="icon" href="icon/192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--a:#1f7a86;--h:#ffc46b;--bg:light-dark(#fff,#14121a);--ink:light-dark(#1d1a22,#f4eff2);--sub:light-dark(#645d69,#b3aab6);--line:light-dark(#dcd6dd,#3b3642);--field:light-dark(#f6f3f6,#201d28);--acc:light-dark(var(--a),var(--h))}
@@ -39,9 +39,8 @@ textarea,input{display:block;width:100%;font:inherit;color:inherit;background:va
 @media(max-height:700px){#verse{margin-top:14px}}@media(min-width:600px) and (max-width:899px){#sky{height:min(72svh,820px)}#verse{max-width:600px;margin-top:40px}}@media(min-width:900px){#day{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}#sky{position:sticky;top:0;height:calc(100svh - 65px - env(safe-area-inset-bottom,0px))}#verse{padding-inline:12px;margin-top:9svh}#day .pg{padding-inline:44px;margin:0}}
 </style>
 <style>#lock{position:fixed;inset:0;z-index:20;color:#fff;background:#20161f url(img/30.webp) center/cover;display:grid;align-items:center;padding:24px;overflow:auto}#lock::before{content:"";position:fixed;inset:0;background:#0b0712a6}#lock form{position:relative;width:100%;max-width:400px;margin:auto;display:grid;gap:14px}#lock h1{font-size:36px}#lock input{background:#fff;color:#1d1a22;border-color:#fff}#lock label{font:700 17px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}#le{min-height:1.8em;color:#ffd9b8}#lock .main{background:#ffc98a;border-color:#ffc98a;color:#2b1524}#lock :focus-visible{outline-color:#fff}</style>
-<section id="lock" hidden><form id="lf"><h1 class="m">説教者の灯</h1><p id="lt">合言葉を入れてください。この端末では、次から要りません。</p>
-<input type="text" name="username" value="説教者の灯" autocomplete="username" hidden><label for="lk">合言葉</label><input id="lk" type="password" autocomplete="current-password" required>
-<div id="l2" class="f" hidden><label for="lk2">もう一度</label><input id="lk2" type="password" autocomplete="new-password"></div>
+<section id="lock" hidden><form id="lf"><h1 class="m">説教者の灯</h1><p>専用のリンクから開いてください。リンクは、Googleドライブの「説教者の灯」フォルダにある表の「開き方」シートに入っています。</p>
+<label for="lk">リンクを貼り付けて開くこともできます</label><input id="lk" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required>
 <button class="main" id="lb">開く</button><p id="le" role="alert"></p></form></section>
 <main id="day">
 <section id="sky"><img id="ph" alt=""><i id="dim"></i>
@@ -90,7 +89,7 @@ function put(o,k=day){if(!ready)return;const n=Date.now(),d={...docs[k]},t={...d
 const merge=(a={},b={})=>{const o={...a,t:{...a.t}};for(const f in b.t||{})if(b.t[f]>(o.t[f]||0)){o[f]=b[f];o.t[f]=b.t[f]}return o};
 async function call(q){const c=new AbortController,x=setTimeout(()=>c.abort(),40000);try{const r=await fetch(window.AKARI_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(q),signal:c.signal});return await r.json()}finally{clearTimeout(x)}}
 async function sync(){if(!key||!ready)return;if(busy){again=true;return}busy=true;const sent={};for(const k of pend)sent[k]=docs[k];if(pend.size)status('同期しています…');
- try{const r=await call({k:key,since:rev,docs:sent});if(!r.ok){if(r.err==='key'){lock(false);$('le').textContent='合言葉が違うようです。もう一度入れてください。'}throw 0}
+ try{const r=await call({k:key,since:rev,docs:sent});if(!r.ok){if(r.err==='key')lock('このリンクは使えなくなっています。「開き方」シートの新しいリンクで開いてください。');throw 0}
   for(const k in sent)if(docs[k]===sent[k])pend.delete(k);let ch=false;for(const k in r.docs){const m=merge(docs[k],r.docs[k]);if(JSON.stringify(m)!==JSON.stringify(docs[k])){docs[k]=m;ch=true}}
   rev=r.rev;keepAll();ls.set('rev',rev);status(pend.size?'この端末に保存しました':'保存しました（同期済み）');if(ch)draw()
  }catch{status(pend.size?'この端末に保存しました。つながったら同期します。':'今はつながっていません。書いたものはこの端末に残ります。')}
@@ -135,18 +134,19 @@ document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{kind=b.dataset.k;si
 $('did').onclick=()=>{tp.stop();$('c2').textContent='10:00';const s=kind+'「'+S[kind][si%6]+'」';si++;put({steps:[...(cur().steps||[]).filter(x=>x!==s),s]})};
 setInterval(()=>{const n=now();if(n!==last){const w=last;last=n;if(day===w&&!['memo','grace'].includes(document.activeElement?.id))go(n);else draw()}},3e4);
 addEventListener('visibilitychange',()=>{if(document.hidden){save('memo');save('grace')}});
-let first=false;
-function lock(setup){first=setup;ready=false;$('lock').hidden=false;$('l2').hidden=!setup;$('lk2').required=setup;$('lk').autocomplete=setup?'new-password':'current-password';$('lt').textContent=setup?'はじめに、合言葉を決めてください。10文字以上で、ほかで使っていないものにします。iPhoneでもiPadでもMacでも、同じ合言葉で開きます。':'合言葉を入れてください。この端末では、次から要りません。';$('lb').textContent=setup?'この合言葉に決める':'開く'}
-$('lf').onsubmit=async e=>{e.preventDefault();const k=$('lk').value,E=t=>$('le').textContent=t;if(first&&k.length<10)return E('10文字以上にしてください。');if(first&&k!==$('lk2').value)return E('二つの合言葉が違っています。');$('lb').disabled=true;E('つないでいます…');
- try{const r=await call({op:first?'setup':'open',k,since:0,want:1});if(!r.ok){if(r.err==='setup')lock(true);E({key:'合言葉が違います。',wait:'間違いが続いたので止めています。15分ほど待ってください。',setup:''}[r.err]??'開けませんでした。少し待って、もう一度押してください。')}
-  else{key=k;D=r.days;for(const d in r.docs)docs[d]=merge(docs[d],r.docs[d]);rev=r.rev;ls.set('key',key);ls.set('days',D);ls.set('rev',rev);keepAll();$('lk').value=$('lk2').value='';E('');$('lock').hidden=true;ready=true;status('書いたものは自動で保存されます。');draw();sync()}
- }catch{E('つながりませんでした。通信を確かめて、もう一度押してください。')}$('lb').disabled=false};
+function lock(t=''){ready=false;$('lock').hidden=false;$('le').textContent=t}
+const pick=t=>(t.match(/[#&]k=([\w-]{30,})/)||[])[1]||'';
+async function enter(k){lock('つないでいます…');$('lb').disabled=true;
+ try{const r=await call({k,since:0,want:1});if(!r.ok)lock(r.err==='key'?'このリンクでは開けませんでした。「開き方」シートの新しいリンクを使ってください。':'開けませんでした。少し待って、もう一度押してください。');
+  else{key=k;D=r.days;for(const d in r.docs)docs[d]=merge(docs[d],r.docs[d]);rev=r.rev;ls.set('key',key);ls.set('days',D);ls.set('rev',rev);keepAll();if(pick(location.hash)!==k)history.replaceState(null,'','#k='+k);$('lk').value='';$('lock').hidden=true;ready=true;status('書いたものは自動で保存されます。');draw();sync()}
+ }catch{lock('つながりませんでした。通信を確かめて、もう一度押してください。');if(!$('lk').value)$('lk').value=location.origin+location.pathname+'#k='+k}$('lb').disabled=false}
+$('lf').onsubmit=e=>{e.preventDefault();const k=pick($('lk').value);k?enter(k):$('le').textContent='専用のリンクではないようです。#k= で始まる部分まで、全部貼り付けてください。'};
 $('exp').onclick=async()=>{save('memo');save('grace');const t='説教者の灯 控え（'+jp(now())+'）\n\n'+Object.keys(docs).filter(s=>wrote(docs[s])).sort().map(s=>s+'　'+med(s)[0]+(docs[s].memo?'\n【黙想のメモ】\n'+docs[s].memo:'')+(docs[s].grace?'\n【恵み】\n'+docs[s].grace:'')).join('\n\n'),f=new File([t],'説教者の灯 控え '+now()+'.txt',{type:'text/plain'});
  try{if(navigator.canShare?.({files:[f]})&&matchMedia('(pointer:coarse)').matches)await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}$('ex').textContent=''}catch(e){if(e.name!=='AbortError')$('ex').textContent='書き出せませんでした。もう一度押してください。'}};
-let oa=0;$('out').onclick=()=>{if(pend.size){$('ex').textContent='まだ同期していない記録があります。つながってから、もう一度押してください。';sync();return}if(!oa){oa=1;$('out').textContent='本当にログアウトする';$('ex').textContent='この端末の記録だけを消します。Googleドライブの記録は残ります。';return}for(const k of['docs','pend','rev','key','days'])localStorage.removeItem('akari.'+k);location.reload()};
+let oa=0;$('out').onclick=()=>{if(pend.size){$('ex').textContent='まだ同期していない記録があります。つながってから、もう一度押してください。';sync();return}if(!oa){oa=1;$('out').textContent='本当にログアウトする';$('ex').textContent='この端末の記録だけを消します。Googleドライブの記録は残ります。';return}for(const k of['docs','pend','rev','key','days'])localStorage.removeItem('akari.'+k);history.replaceState(null,'',location.pathname);location.reload()};
 addEventListener('online',sync);addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden)sync()},6e4);
 D=ls.get('days',null);
-if(key&&D){ready=true;status('書いたものは自動で保存されます。');draw();sync()}
-else{lock(false);call({op:'hello'}).then(r=>{if(r.setup)lock(true)}).catch(()=>{})}
+{const h=pick(location.hash);if(key&&D&&(!h||h===key)){ready=true;if(!h)history.replaceState(null,'','#k='+key);status('書いたものは自動で保存されます。');draw();sync();call({k:key,since:rev,want:1}).then(r=>{if(r.ok&&JSON.stringify(r.days)!==JSON.stringify(D)){D=r.days;ls.set('days',D);draw()}}).catch(()=>{})}
+else if(h)enter(h);else lock()}
 navigator.storage?.persist?.();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 }</script></body></html>
