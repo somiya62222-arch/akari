@@ -148,5 +148,5 @@ addEventListener('online',sync);addEventListener('visibilitychange',()=>{if(!doc
 D=ls.get('days',null);
 {const h=pick(location.hash);if(key&&D&&(!h||h===key)){ready=true;if(!h)history.replaceState(null,'','#k='+key);status('書いたものは自動で保存されます。');draw();sync();call({k:key,since:rev,want:1}).then(r=>{if(r.ok&&JSON.stringify(r.days)!==JSON.stringify(D)){D=r.days;ls.set('days',D);draw()}}).catch(()=>{})}
 else if(h)enter(h);else lock()}
-navigator.storage?.persist?.();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+navigator.storage?.persist?.();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script></body></html>
